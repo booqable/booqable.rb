@@ -145,8 +145,11 @@ module Booqable
       data = request(:get, url, options)[:data]
 
       if @auto_paginate && total_present_in_stats?
+        # Records on the pages before the starting page are never fetched
+        skipped = (options[:page][:number] - 1) * options[:page][:size].to_i
+
         # While there are more results to fetch, and we have not hit the rate limit
-        while total_count = last_response_body[:meta][:stats][:total][:count] > data.length && rate_limit.remaining > 0
+        while last_response_body[:meta][:stats][:total][:count] - skipped > data.length && rate_limit.remaining > 0
           options[:page][:number] = options[:page][:number] + 1
 
           request(:get, url, options.dup)
