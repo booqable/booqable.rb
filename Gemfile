@@ -20,5 +20,5 @@ end
 group :development, :test do
   gem "debug", "~> 1.11"
   gem "vcr", "~> 6.4"
-  gem "webmock", "~> 3.34"
+  gem "webmock", "~> 4.0"
 end
