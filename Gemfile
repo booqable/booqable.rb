@@ -7,7 +7,7 @@ gemspec
 
 group :development do
   gem "rake", "~> 13.4"
-  gem "rubocop", "~> 1.92"
+  gem "rubocop", "~> 1.93"
   gem "rubocop-37signals", github: "basecamp/house-style", require: false
 end
 
